@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 240" width="200" height="240">
+  <defs>
+    <linearGradient id="og" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#65a30d"/>
+      <stop offset="100%" stop-color="#4d7c0f"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(40,10)">
+    <circle cx="60" cy="60" r="56" fill="none" stroke="url(#og)" stroke-width="7"/>
+    <path d="M40 40 Q60 22 80 40" fill="none" stroke="url(#og)" stroke-width="6" stroke-linecap="round"/>
+    <path d="M80 80 Q60 98 40 80" fill="none" stroke="url(#og)" stroke-width="6" stroke-linecap="round"/>
+    <polygon points="80,34 80,46 68,40" fill="#65a30d"/>
+    <polygon points="40,86 40,74 52,80" fill="#65a30d"/>
+    <path d="M45 60 L75 60 M65 50 L75 60 L65 70" fill="none" stroke="#1e293b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <text x="100" y="160" font-family="Inter, Arial, sans-serif" font-weight="800" font-size="40" fill="#1e293b" text-anchor="middle">Troca\u00e7\u00e3o</text>
+  <text x="100" y="188" font-family="Inter, Arial, sans-serif" font-weight="500" font-size="14" fill="#9ca3af" text-anchor="middle">Troque o que voc\u00ea n\u00e3o usa</text>
+  <text x="100" y="208" font-family="Inter, Arial, sans-serif" font-weight="500" font-size="14" fill="#9ca3af" text-anchor="middle">pelo que voc\u00ea precisa</text>
+</svg>

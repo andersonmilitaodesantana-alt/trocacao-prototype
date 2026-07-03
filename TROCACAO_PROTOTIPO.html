@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trocação — Plataforma de Trocas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.0/css/all.min.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --lime:#65a30d;--lime-dark:#4d7c0f;--lime-light:#bef264;--lime-bg:#f7fee7;
+  --slate:#1e293b;--slate-light:#334155;--slate-dark:#020617;
+  --white:#fff;--gray-50:#f9fafb;--gray-100:#f3f4f6;--gray-200:#e5e7eb;--gray-300:#d1d5db;--gray-400:#9ca3af;--gray-500:#6b7280;--gray-600:#4b5563;--gray-700:#374151;--gray-800:#1f2937;--gray-900:#111827;
+  --shadow-sm:0 1px 3px rgba(0,0,0,.08);--shadow-md:0 4px 16px rgba(0,0,0,.1);
+  --radius:12px;--radius-lg:20px;--radius-full:9999px;
+}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,-apple-system,sans-serif;background:var(--gray-50);color:var(--gray-900);line-height:1.5}
+a{text-decoration:none;color:inherit}
+img{max-width:100%;display:block}
+
+/* HEADER OLX-STYLE */
+.header{background:var(--white);border-bottom:1px solid var(--gray-200);position:sticky;top:0;z-index:100}
+.header-inner{max-width:1280px;margin:0 auto;padding:0 16px;display:flex;align-items:center;height:60px;gap:12px}
+.logo{font-weight:800;font-size:1.2rem;color:var(--slate);white-space:nowrap;display:flex;align-items:center;gap:8px}
+.logo i{color:var(--lime);font-size:1.3rem}
+.header-search{flex:1;max-width:460px;position:relative}
+.header-search input{width:100%;padding:9px 16px 9px 36px;border:1px solid var(--gray-200);border-radius:var(--radius-full);font-size:.85rem;outline:none;background:var(--gray-50);transition:all .2s}
+.header-search input:focus{border-color:var(--lime);background:var(--white)}
+.header-search i{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--gray-400);font-size:.82rem}
+.header-nav{display:flex;align-items:center;gap:4px}
+.header-nav a{font-size:.82rem;font-weight:500;color:var(--gray-600);padding:8px 12px;border-radius:var(--radius-full);white-space:nowrap;transition:all .15s;cursor:pointer}
+.header-nav a:hover{background:var(--gray-100);color:var(--gray-800)}
+.header-nav a i{margin-right:5px;font-size:.78rem}
+.header-actions{display:flex;align-items:center;gap:10px;margin-left:auto}
+.header-actions .loc{display:flex;align-items:center;gap:4px;font-size:.78rem;color:var(--gray-500);cursor:pointer;white-space:nowrap}
+.header-actions .loc i{color:var(--lime)}
+.header-actions .btn-entrar{padding:7px 18px;border-radius:var(--radius-full);background:var(--lime);color:var(--white);font-size:.8rem;font-weight:600;border:none;cursor:pointer;transition:all .2s;white-space:nowrap}
+.header-actions .btn-entrar:hover{background:var(--lime-dark)}
+@media(max-width:768px){
+  .header-nav{display:none}
+  .header-search{max-width:none}
+  .header-actions .loc span{display:none}
+}
+
+/* CATEGORIAS BAR */
+.cat-bar{background:var(--white);border-bottom:1px solid var(--gray-200);padding:8px 16px;overflow-x:auto;position:sticky;top:60px;z-index:99}
+.cat-bar-inner{max-width:1280px;margin:0 auto;display:flex;gap:4px}
+.cat-btn{padding:6px 14px;border-radius:var(--radius-full);font-size:.8rem;font-weight:500;color:var(--gray-600);white-space:nowrap;cursor:pointer;transition:all .2s;border:1px solid transparent;background:none;display:flex;align-items:center;gap:6px}
+.cat-btn:hover{background:var(--gray-100);color:var(--gray-800)}
+.cat-btn.active{background:var(--lime-bg);color:var(--lime-dark);border-color:var(--lime-light)}
+.cat-btn i{font-size:.8rem}
+.cat-bar::-webkit-scrollbar{height:0}
+
+/* BANNER ROTATIVO */
+.banner-section{max-width:1280px;margin:12px auto 0;padding:0 16px}
+.banner-slider{position:relative;border-radius:var(--radius);overflow:hidden;height:160px;background:var(--gray-100)}
+.banner-slide{position:absolute;inset:0;display:flex;align-items:center;padding:0 40px;opacity:0;transition:opacity .6s;cursor:pointer}
+.banner-slide.active{opacity:1}
+.banner-slide-1{background:linear-gradient(135deg,#1e3a5f,#15294a);color:var(--white)}
+.banner-slide-2{background:linear-gradient(135deg,var(--lime),#d97706);color:var(--white)}
+.banner-slide-3{background:linear-gradient(135deg,#059669,#047857);color:var(--white)}
+.banner-slide .text{flex:1}
+.banner-slide .text h3{font-size:1.1rem;font-weight:700}
+.banner-slide .text p{font-size:.85rem;opacity:.8;margin-top:4px;max-width:400px}
+.banner-slide .text .btn-banner{margin-top:10px;padding:8px 20px;border-radius:var(--radius-full);border:none;font-weight:600;font-size:.82rem;cursor:pointer;background:rgba(255,255,255,.2);color:var(--white);transition:all .2s}
+.banner-slide .text .btn-banner:hover{background:rgba(255,255,255,.3)}
+.banner-slide .icon{font-size:4rem;opacity:.3;margin-left:auto}
+.banner-dots{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);display:flex;gap:6px}
+.banner-dot{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.4);cursor:pointer;transition:all .3s}
+.banner-dot.active{background:var(--white);width:24px;border-radius:4px}
+
+/* GRID PRODUTOS */
+.grid-section{max-width:1280px;margin:16px auto;padding:0 16px}
+.grid-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.grid-header h2{font-size:1.1rem;font-weight:700;color:var(--slate)}
+.grid-header a{font-size:.82rem;color:var(--lime);font-weight:500}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+
+/* CARD */
+.card{background:var(--white);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-sm);border:1px solid var(--gray-200);transition:all .2s;cursor:pointer}
+.card:hover{box-shadow:var(--shadow-md)}
+.card-img{height:150px;background:var(--gray-100);overflow:hidden}
+.card-img img{width:100%;height:100%;object-fit:cover}
+.card-body{padding:10px 12px 8px}
+.card-tag{display:inline-block;padding:1px 8px;border-radius:var(--radius-full);font-size:.65rem;font-weight:600;background:var(--lime-bg);color:var(--lime-dark);margin-bottom:4px}
+.card-body h4{font-size:.82rem;font-weight:600;color:var(--gray-800);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card-meta{font-size:.72rem;color:var(--gray-500);margin-top:3px}
+.card-meta i{margin-right:2px;font-size:.65rem}
+.card-footer{padding:6px 12px 8px;display:flex;justify-content:space-between;align-items:center;font-size:.72rem}
+.card-user{display:flex;align-items:center;gap:4px}
+.card-user .avatar{width:18px;height:18px;border-radius:50%;background:var(--gray-200);display:flex;align-items:center;justify-content:center;font-size:.5rem;font-weight:700;color:var(--gray-500)}
+.card-rating{color:#f59e0b;font-size:.7rem}
+.card-rating i{font-size:.65rem;margin-right:1px}
+
+/* MODAL */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:200;display:none;align-items:center;justify-content:center;padding:16px;backdrop-filter:blur(4px)}
+.modal-overlay.open{display:flex}
+.modal{background:var(--white);border-radius:var(--radius-lg);max-width:680px;width:100%;max-height:90vh;overflow-y:auto;box-shadow:0 16px 48px rgba(0,0,0,.2);animation:modalIn .25s}
+@keyframes modalIn{from{opacity:0;transform:scale(.95) translateY(16px)}}
+.modal-close{position:absolute;top:12px;right:12px;background:var(--gray-100);border:none;width:32px;height:32px;border-radius:50%;font-size:1rem;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--gray-500);transition:all .2s;z-index:2}
+.modal-close:hover{background:var(--gray-200)}
+.modal-img{width:100%;height:220px;background:var(--gray-100)}
+.modal-img img{width:100%;height:100%;object-fit:cover}
+.modal-body{padding:20px}
+.modal-body h2{font-size:1.15rem;font-weight:700;color:var(--gray-800)}
+.modal-body .desc{color:var(--gray-600);margin-top:8px;line-height:1.6;font-size:.88rem}
+.modal-info{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px;padding:12px;background:var(--gray-50);border-radius:var(--radius)}
+.modal-info .item{font-size:.82rem}
+.modal-info .item strong{color:var(--gray-700);font-size:.75rem;display:block;margin-bottom:2px}
+.modal-match{background:var(--lime-bg);border:1px solid var(--lime-light);border-radius:var(--radius);padding:12px;margin-top:12px}
+.modal-match h4{color:var(--lime-dark);font-size:.85rem;margin-bottom:2px}
+.modal-match p{font-size:.8rem;color:var(--gray-600)}
+.modal-actions{display:flex;gap:10px;margin-top:14px}
+.modal-actions button{flex:1;padding:11px;border-radius:var(--radius-full);font-weight:600;font-size:.85rem;border:none;cursor:pointer;transition:all .2s;display:flex;align-items:center;justify-content:center;gap:6px}
+.btn-propor{background:var(--lime);color:var(--white)}
+.btn-propor:hover{background:var(--lime-dark)}
+.btn-chat{background:var(--slate);color:var(--white)}
+.btn-chat:hover{background:var(--slate-light)}
+.btn-whats{background:#25d366;color:#fff;flex:1}
+.btn-whats:hover{background:#1da851}
+.btn-face{background:#1877f2;color:#fff;flex:1}
+.btn-face:hover{background:#166fe5}
+.btn-x{background:#000;color:#fff;flex:1}
+.btn-x:hover{background:#333}
+
+/* AUTH MODAL */
+.auth-modal .modal{max-width:400px;padding:24px}
+.auth-tabs{display:flex;border-bottom:1px solid var(--gray-200);margin-bottom:16px}
+.auth-tab{flex:1;padding:10px;text-align:center;font-weight:600;font-size:.85rem;color:var(--gray-400);cursor:pointer;border-bottom:2px solid transparent;transition:all .2s}
+.auth-tab.active{color:var(--lime);border-color:var(--lime)}
+.auth-form{display:none}
+.auth-form.active{display:block}
+.auth-form .field{margin-bottom:14px}
+.auth-form .field label{display:block;font-size:.78rem;font-weight:600;color:var(--gray-700);margin-bottom:3px}
+.auth-form .field input{width:100%;padding:10px 14px;border:1px solid var(--gray-200);border-radius:var(--radius);font-size:.88rem;outline:none;transition:border .2s}
+.auth-form .field input:focus{border-color:var(--lime)}
+.auth-form .btn-submit{width:100%;padding:11px;background:var(--lime);color:var(--white);border:none;border-radius:var(--radius);font-weight:600;font-size:.9rem;cursor:pointer;transition:all .2s}
+.auth-form .btn-submit:hover{background:var(--lime-dark)}
+.wa-toggle{display:flex;align-items:center;gap:8px;font-size:.79rem;color:var(--gray-500);margin:8px 0;cursor:pointer}
+.wa-toggle input{width:16px;height:16px;accent-color:var(--lime)}
+
+/* FOOTER */
+.footer{background:var(--slate-dark);color:var(--gray-300);padding:0}
+.footer-inner{max-width:1280px;margin:0 auto;padding:32px 16px 24px;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:24px}
+.footer-brand .f-logo{font-weight:800;font-size:1.1rem;color:var(--lime);margin-bottom:6px}
+.footer-brand p{font-size:.78rem;color:var(--gray-400);line-height:1.6}
+.footer h4{font-size:.82rem;font-weight:700;color:var(--gray-100);margin-bottom:12px}
+.footer a{display:block;font-size:.78rem;color:var(--gray-400);margin-bottom:7px;transition:color .15s;cursor:pointer}
+.footer a:hover{color:var(--lime)}
+.social-link{display:inline-flex!important;font-size:1.1rem!important;margin-bottom:0!important;width:32px;height:32px;align-items:center;justify-content:center;border-radius:50%;transition:all .2s!important}
+.social-link:hover{background:rgba(255,255,255,.08)!important;color:var(--lime)!important}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.06);font-size:.75rem;color:var(--gray-500);text-align:center;padding:16px;margin-top:8px}
+@media(max-width:640px){.footer-inner{grid-template-columns:1fr 1fr}}
+
+/* BOTTOM NAV MOBILE */
+.bottom-nav{display:flex;position:fixed;bottom:0;left:0;right:0;background:var(--white);border-top:1px solid var(--gray-200);z-index:200;padding:6px 0;justify-content:space-around}
+.bottom-nav a{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:.65rem;color:var(--gray-400);padding:4px 12px;border-radius:8px;transition:all .15s;cursor:pointer}
+.bottom-nav a i{font-size:1.15rem}
+.bottom-nav a.active{color:var(--lime-dark)}
+.bottom-nav a:hover{color:var(--lime-dark);background:var(--lime-bg)}
+body{padding-bottom:56px}
+@media(min-width:769px){.bottom-nav a{font-size:.72rem;padding:6px 18px}body{padding-bottom:52px}}
+
+/* DASHBOARD ADM */
+.dash-page{display:none;max-width:1280px;margin:0 auto;padding:16px}
+.dash-page.active{display:block}
+.dash-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;flex-wrap:wrap;gap:12px}
+.dash-header h2{font-size:1.3rem;font-weight:800;color:var(--slate)}
+.dash-header h2 i{color:var(--lime);margin-right:8px}
+.dash-tabs{display:flex;gap:4px;border-bottom:2px solid var(--gray-200);padding-bottom:0;margin-bottom:20px;overflow-x:auto}
+.dash-tab{padding:8px 18px;font-size:.82rem;font-weight:600;color:var(--gray-500);border-radius:10px 10px 0 0;cursor:pointer;transition:all .15s;white-space:nowrap;border:1px solid transparent;border-bottom:none}
+.dash-tab.active{background:var(--lime-bg);color:var(--lime-dark);border-color:var(--gray-200)}
+.dash-tab:hover:not(.active){background:var(--gray-100)}
+.dash-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-bottom:24px}
+.dash-card{background:var(--white);border:1px solid var(--gray-200);border-radius:14px;padding:18px}
+.dash-card .label{font-size:.72rem;color:var(--gray-400);font-weight:600;text-transform:uppercase;letter-spacing:.5px}
+.dash-card .value{font-size:1.6rem;font-weight:800;color:var(--slate);margin-top:4px}
+.dash-card .sub{font-size:.75rem;color:var(--gray-400);margin-top:2px}
+.dash-card .icon{float:right;font-size:1.8rem;opacity:.15}
+.dash-table-wrap{background:var(--white);border:1px solid var(--gray-200);border-radius:14px;overflow:hidden;overflow-x:auto}
+.dash-table{width:100%;border-collapse:collapse;font-size:.8rem}
+.dash-table th{text-align:left;padding:12px 16px;font-weight:700;color:var(--gray-500);font-size:.72rem;text-transform:uppercase;letter-spacing:.5px;background:var(--gray-50);border-bottom:1px solid var(--gray-200)}
+.dash-table td{padding:10px 16px;border-bottom:1px solid var(--gray-100);color:var(--gray-600)}
+.dash-table tr:hover td{background:var(--gray-50)}
+.status{padding:3px 10px;border-radius:50px;font-size:.7rem;font-weight:600}
+.status.ok{background:#dcfce7;color:#166534}
+.status.warn{background:#fef3c7;color:#92400e}
+.status.bad{background:#fee2e2;color:#991b1b}
+.status.info{background:#dbeafe;color:#1e40af}
+.dash-empty{padding:40px;text-align:center;color:var(--gray-400);font-size:.9rem}
+.dash-empty i{font-size:2.5rem;display:block;margin-bottom:12px;opacity:.3}
+
+/* TOAST */
+.toast{position:fixed;bottom:20px;right:20px;background:var(--gray-900);color:var(--white);padding:12px 20px;border-radius:var(--radius);font-size:.85rem;z-index:300;opacity:0;transform:translateY(16px);transition:all .3s;pointer-events:none;display:flex;align-items:center;gap:8px}
+.toast.show{opacity:1;transform:translateY(0)}
+.toast.success{background:#166534}
+.toast.error{background:#991b1b}
+
+@media(max-width:640px){
+  .header-inner{gap:8px}
+  .header-search{max-width:none}
+  .header-actions .loc span{display:none}
+  .banner-slide{padding:0 24px}
+  .banner-slide .icon{display:none}
+  .banner-slide .text h3{font-size:.95rem}
+  .banner-slide .text p{font-size:.78rem}
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .modal-actions{flex-direction:column}
+  .cat-btn{padding:5px 10px;font-size:.75rem}
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER (OLX STYLE) -->
+<header class="header">
+  <div class="header-inner">
+    <a href="#" class="logo" onclick="resetPage()"><i class="fa-solid fa-arrows-rotate"></i> Trocação</a>
+    <div class="header-search">
+      <i class="fa-solid fa-magnifying-glass"></i>
+      <input type="text" id="searchInput" placeholder="Buscar anúncios..." oninput="filterProducts()">
+    </div>
+    <nav class="header-nav">
+      <a href="#" onclick="resetPage()"><i class="fa-solid fa-house"></i> Início</a>
+      <a href="#" onclick="showToast('Anunciar disponível em breve!','')"><i class="fa-solid fa-plus"></i> Anunciar</a>
+      <a href="#" onclick="showToast('Chat disponível em breve!','')"><i class="fa-solid fa-comment"></i> Chat</a>
+    </nav>
+    <div class="header-actions" id="headerActions">
+      <div class="loc" onclick="showToast('São Paulo, SP','')"><i class="fa-solid fa-location-dot"></i> <span>São Paulo, SP</span></div>
+      <button class="btn-entrar" onclick="loginRapido()"><i class="fa-solid fa-user"></i> Entrar</button>
+  </div>
+</header>
+
+<!-- CATEGORIAS -->
+<div class="cat-bar">
+  <div class="cat-bar-inner" id="catBar">
+    <button class="cat-btn active" onclick="setFilter('todos',this)"><i class="fa-solid fa-list"></i> Todos</button>
+    <button class="cat-btn" onclick="setFilter('Eletrônicos',this)"><i class="fa-solid fa-tablet-screen-button"></i> Eletrônicos</button>
+    <button class="cat-btn" onclick="setFilter('Móveis',this)"><i class="fa-solid fa-couch"></i> Móveis</button>
+    <button class="cat-btn" onclick="setFilter('Moda',this)"><i class="fa-solid fa-shirt"></i> Moda</button>
+    <button class="cat-btn" onclick="setFilter('Esportes',this)"><i class="fa-solid fa-futbol"></i> Esportes</button>
+    <button class="cat-btn" onclick="setFilter('Livros',this)"><i class="fa-solid fa-book"></i> Livros</button>
+  </div>
+</div>
+
+<!-- BANNER ROTATIVO -->
+<div class="banner-section">
+  <div class="banner-slider" id="bannerSlider">
+    <div class="banner-slide banner-slide-1 active">
+      <div class="text">
+        <h3><i class="fa-solid fa-handshake"></i> Troque sem gastar nada!</h3>
+        <p>Anuncie o que você não usa e encontre quem precisa. 100% gratuito.</p>
+        <button class="btn-banner" onclick="openAuth()">Quero trocar</button>
+      </div>
+      <div class="icon"><i class="fa-solid fa-arrows-rotate"></i></div>
+    </div>
+    <div class="banner-slide banner-slide-2">
+      <div class="text">
+        <h3><i class="fa-solid fa-bolt"></i> Match inteligente</h3>
+        <p>Nosso sistema encontra automaticamente quem quer exatamente o que você oferece.</p>
+        <button class="btn-banner" onclick="showPage('explorar')">Ver matches</button>
+      </div>
+      <div class="icon"><i class="fa-solid fa-bolt"></i></div>
+    </div>
+    <div class="banner-slide banner-slide-3">
+      <div class="text">
+        <h3><i class="fa-solid fa-shield"></i> Trocas seguras</h3>
+        <p>Reputação pública, denúncia 1 clique e colateral opcional. Sua segurança em primeiro lugar.</p>
+        <button class="btn-banner" onclick="openAuth()">Criar conta</button>
+      </div>
+      <div class="icon"><i class="fa-solid fa-shield"></i></div>
+    </div>
+    <div class="banner-dots">
+      <div class="banner-dot active" onclick="goBanner(0)"></div>
+      <div class="banner-dot" onclick="goBanner(1)"></div>
+      <div class="banner-dot" onclick="goBanner(2)"></div>
+    </div>
+  </div>
+</div>
+
+<!-- GRID PRODUTOS -->
+<section class="grid-section">
+  <div class="grid-header">
+    <h2><i class="fa-solid fa-box"></i> Anúncios perto de você</h2>
+    <a href="#">Ver todos <i class="fa-solid fa-arrow-right"></i></a>
+  </div>
+  <div class="grid" id="productGrid"></div>
+</section>
+
+<!-- EXPLORAR (pagina completa oculta) -->
+<section class="grid-section" id="page-explorar" style="display:none">
+  <div class="grid" id="explorarGrid"></div>
+</section>
+
+<!-- DASHBOARD ADM (CEO MODE) -->
+<section class="dash-page" id="page-dashboard">
+  <div class="dash-header">
+    <h2><i class="fa-solid fa-chart-line"></i> Gestão</h2>
+    <div style="display:flex;gap:10px;align-items:center">
+      <span style="font-size:.75rem;color:var(--gray-400)"><i class="fa-solid fa-cloud"></i> Cloud · Online</span>
+      <button class="btn-entrar" style="padding:4px 12px;font-size:.72rem" onclick="simularAtividade()"><i class="fa-solid fa-robot"></i> Simular</button>
+    </div>
+  </div>
+
+  <div class="dash-tabs" id="dashTabs">
+    <div class="dash-tab active" onclick="switchDash('home',this)"><i class="fa-solid fa-house"></i> Home</div>
+    <div class="dash-tab" onclick="switchDash('moderar',this)"><i class="fa-solid fa-shield"></i> Moderar</div>
+    <div class="dash-tab" onclick="switchDash('users',this)"><i class="fa-solid fa-users"></i> Usuários</div>
+    <div class="dash-tab" onclick="switchDash('suporte',this)"><i class="fa-solid fa-headset"></i> Suporte</div>
+  </div>
+
+  <!-- HOME -->
+  <div class="dash-content active" id="dash-home">
+    <div class="dash-grid" style="grid-template-columns:repeat(auto-fit,minmax(160px,1fr))">
+      <div class="dash-card" style="background:#fef2f2;border-color:#fecaca">
+        <div class="label" style="color:#dc2626">🔴 Urgente</div>
+        <div class="value" style="color:#991b1b" id="badgeUrgent">0</div>
+        <div class="sub">Denúncias e disputas</div>
+      </div>
+      <div class="dash-card" style="background:#fef9c3;border-color:#fde68a">
+        <div class="label" style="color:#d97706">🟡 Fila</div>
+        <div class="value" style="color:#92400e" id="badgeQueue">0</div>
+        <div class="sub">Anúncios p/ revisão</div>
+      </div>
+      <div class="dash-card">
+        <div class="label">🟢 Usuários</div>
+        <div class="value" id="badgeUsers">0</div>
+        <div class="sub">Ativos</div>
+      </div>
+      <div class="dash-card">
+        <div class="label">🟢 Anúncios</div>
+        <div class="value" id="badgeAds">0</div>
+        <div class="sub">Publicados</div>
+      </div>
+      <div class="dash-card">
+        <div class="label">🔄 Trocas</div>
+        <div class="value" id="badgeTrocas">0</div>
+        <div class="sub">Realizadas</div>
+      </div>
+    </div>
+    <div style="margin-top:16px;padding:14px 18px;background:var(--lime-bg);border:1px solid var(--lime-light);border-radius:12px;font-size:.8rem;color:var(--lime-dark)">
+      <i class="fa-solid fa-check-circle"></i> <strong>Sistema funcionando normalmente.</strong> 92% das operações são automatizadas. Apenas 8% precisam de revisão humana.
+    </div>
+  </div>
+
+  <!-- MODERAR -->
+  <div class="dash-content" id="dash-moderar">
+    <div style="margin-bottom:12px;display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+      <span style="font-size:.8rem;color:var(--gray-500)"><span id="modCount">0</span> pendentes</span>
+      <button class="btn-entrar" style="padding:5px 14px;font-size:.75rem" onclick="aprovarTodos()"><i class="fa-solid fa-check"></i> Aprovar todos</button>
+    </div>
+    <div class="dash-table-wrap">
+      <table class="dash-table">
+        <thead><tr><th>Item</th><th>Categoria</th><th>Usuário</th><th>Data</th><th>Ações</th></tr></thead>
+        <tbody id="modTable"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- USUÁRIOS -->
+  <div class="dash-content" id="dash-users">
+    <div class="dash-table-wrap">
+      <table class="dash-table">
+        <thead><tr><th>Usuário</th><th>Anúncios</th><th>Trocas</th><th>Status</th></tr></thead>
+        <tbody id="userTable"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- SUPORTE -->
+  <div class="dash-content" id="dash-suporte">
+    <div class="dash-grid" style="grid-template-columns:repeat(auto-fit,minmax(160px,1fr))">
+      <div class="dash-card">
+        <div class="label">📩 Tickets</div>
+        <div class="value" id="badgeTickets">0</div>
+        <div class="sub">Pendentes</div>
+      </div>
+      <div class="dash-card">
+        <div class="label">⚡ Tempo médio</div>
+        <div class="value">2.4h</div>
+        <div class="sub">Resposta</div>
+      </div>
+      <div class="dash-card">
+        <div class="label">✅ Resolvidos</div>
+        <div class="value">98%</div>
+        <div class="sub">Na primeira resposta</div>
+      </div>
+    </div>
+    <div style="margin-top:8px;padding:20px;text-align:center;color:var(--gray-400);font-size:.85rem">
+      <i class="fa-solid fa-message" style="font-size:2rem;opacity:.3;display:block;margin-bottom:8px"></i>
+      FAQ automatizado resolve 85% das dúvidas. Tickets que chegam aqui já são exceções.
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="f-logo"><i class="fa-solid fa-arrows-rotate"></i> Trocação</div>
+      <p>Troque o que você não usa pelo que precisa. 100% gratuito, sustentável e seguro.</p>
+    </div>
+    <div>
+      <h4>Suporte</h4>
+      <a onclick="showToast('Central de ajuda em breve','')">Ajuda</a>
+      <a onclick="showToast('Dicas de segurança em breve','')">Dicas de segurança</a>
+      <a onclick="showToast('Fale conosco','')">Fale conosco</a>
+    </div>
+    <div>
+      <h4>Legal</h4>
+      <a onclick="showToast('Termos de uso em breve','')">Termos de uso</a>
+      <a onclick="showToast('Política de privacidade em breve','')">Política de privacidade</a>
+      <a onclick="showToast('Propriedade intelectual em breve','')">Propriedade intelectual</a>
+    </div>
+    <div>
+      <h4>Trocação</h4>
+      <a onclick="showToast('Sobre nós em breve','')">Sobre</a>
+      <a onclick="showToast('Siga a gente nas redes!','')">Blog</a>
+      <div style="display:flex;gap:10px;margin-top:6px">
+        <a class="social-link" onclick="window.open('https://instagram.com','_blank')" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
+        <a class="social-link" onclick="window.open('https://facebook.com','_blank')" title="Facebook"><i class="fa-brands fa-facebook"></i></a>
+        <a class="social-link" onclick="window.open('https://twitter.com','_blank')" title="X (Twitter)"><i class="fa-brands fa-x-twitter"></i></a>
+        <a class="social-link" onclick="window.open('https://tiktok.com','_blank')" title="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">Trocação &copy; 2026 — Troque. Economize. Sustente.</div>
+</footer>
+
+<!-- MODAL PRODUTO -->
+<div class="modal-overlay" id="productModal">
+  <div class="modal" style="position:relative">
+    <button class="modal-close" onclick="closeModal()"><i class="fa-solid fa-xmark"></i></button>
+    <div class="modal-img" id="modalImg"></div>
+    <div class="modal-body">
+      <span class="modal-tag" id="modalTag"></span>
+      <h2 id="modalTitle">Título</h2>
+      <p class="desc" id="modalDesc">Descrição</p>
+      <div class="modal-info">
+        <div class="item"><strong><i class="fa-solid fa-arrow-right-arrow-left"></i> Quer trocar por:</strong><span id="modalWant">—</span></div>
+        <div class="item"><strong><i class="fa-solid fa-location-dot"></i> Localização:</strong><span id="modalLoc">—</span></div>
+        <div class="item"><strong><i class="fa-solid fa-user"></i> Usuário:</strong><span id="modalUser">—</span></div>
+        <div class="item"><strong><i class="fa-solid fa-calendar"></i> Anunciado em:</strong><span id="modalDate">—</span></div>
+      </div>
+      <div class="modal-match">
+        <h4><i class="fa-solid fa-lightbulb"></i> Match sugerido</h4>
+        <p id="modalMatch">Usuário próximo quer trocar este item com você!</p>
+      </div>
+      <div class="modal-actions">
+        <button class="btn-propor" onclick="proporTroca()"><i class="fa-solid fa-paper-plane"></i> Propor Troca</button>
+        <button class="btn-chat" onclick="showToast('Chat disponível em breve!','')"><i class="fa-solid fa-comment"></i> Chat</button>
+        <button class="btn-whats" onclick="compartilharWhats()"><i class="fa-brands fa-whatsapp"></i> WhatsApp</button>
+        <button class="btn-face" onclick="compartilharFace()"><i class="fa-brands fa-facebook"></i> Facebook</button>
+        <button class="btn-x" onclick="compartilharX()"><i class="fa-brands fa-x-twitter"></i> X</button>
+      </div>
+    </div>
+</div>
+
+<!-- AUTH MODAL -->
+<div class="modal-overlay auth-modal" id="authModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeAuth()"><i class="fa-solid fa-xmark"></i></button>
+    <h2 style="font-size:1.1rem;color:var(--slate);margin-bottom:4px"><i class="fa-solid fa-arrows-rotate" style="color:var(--lime)"></i> Trocação</h2>
+    <p style="color:var(--gray-500);font-size:.82rem;margin-bottom:16px">Entre ou crie sua conta gratuita</p>
+    <div class="auth-tabs">
+      <div class="auth-tab active" onclick="switchAuth('login',this)">Entrar</div>
+      <div class="auth-tab" onclick="switchAuth('cadastro',this)">Cadastrar</div>
+    </div>
+    <div class="auth-form active" id="auth-login">
+      <div class="field"><label>Email</label><input type="email" placeholder="seu@email.com" id="loginEmail"></div>
+      <div class="field"><label>Senha</label><input type="password" placeholder="••••••••" id="loginPass"></div>
+      <label class="wa-toggle"><input type="checkbox" id="loginWhats"> <span>Receber propostas no WhatsApp</span></label>
+      <button class="btn-submit" onclick="doLogin()">Entrar</button>
+    </div>
+    <div class="auth-form" id="auth-cadastro">
+      <div class="field"><label>Nome completo</label><input type="text" placeholder="Seu nome" id="cadNome"></div>
+      <div class="field"><label>Email</label><input type="email" placeholder="seu@email.com" id="cadEmail"></div>
+      <div class="field"><label>Celular</label><input type="tel" placeholder="(11) 99999-9999" id="cadTel"></div>
+      <div class="field"><label>Senha</label><input type="password" placeholder="••••••••" id="cadPass"></div>
+      <label class="wa-toggle"><input type="checkbox" id="cadWhats" checked> <span>Receber propostas no WhatsApp</span></label>
+      <button class="btn-submit" onclick="doCadastro()">Criar Conta Grátis</button>
+    </div>
+  </div>
+</div>
+
+<!-- BOTTOM NAV (mobile) -->
+<div class="bottom-nav">
+  <a href="#" class="active" onclick="resetPage()"><i class="fa-solid fa-house"></i> Início</a>
+  <a href="#" onclick="document.getElementById('searchInput').focus()"><i class="fa-solid fa-magnifying-glass"></i> Buscar</a>
+  <a href="#" onclick="showToast('Anunciar disponível em breve!','')"><i class="fa-solid fa-plus-circle"></i> Anunciar</a>
+  <a href="#" onclick="showToast('Chat disponível em breve!','')"><i class="fa-solid fa-comment"></i> Chat</a>
+  <a href="#" onclick="openAuth()"><i class="fa-solid fa-user"></i> Menu</a>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+const products = [
+  {id:1,title:'iPhone 13 128GB Azul',cat:'Eletrônicos',want:'Notebook ou PS5',user:'Anderson',rating:4.9,loc:'São Paulo, SP',date:'02/07/2026',img:'https://picsum.photos/seed/iphone13/400/300',desc:'iPhone 13 azul, 128GB, 100% funcional. Selo de garantia. Acompanha carregador e capinha.'},
+  {id:2,title:'Poltrona Reclinável Couro',cat:'Móveis',want:'Cafeteira Expresso',user:'Maria S.',rating:4.8,loc:'São Paulo, SP',date:'01/07/2026',img:'https://picsum.photos/seed/poltrona/400/300',desc:'Poltrona reclinável em couro sintético marrom. Poucíssimo uso.'},
+  {id:3,title:'Notebook Dell i7 16GB',cat:'Eletrônicos',want:'iPhone 14 ou PS5',user:'Carlos M.',rating:4.7,loc:'Campinas, SP',date:'30/06/2026',img:'https://picsum.photos/seed/notebook/400/300',desc:'Notebook Dell Inspiron i7 11ª geração, 16GB RAM, SSD 512GB.'},
+  {id:4,title:'Kit 10 Livros Variados',cat:'Livros',want:'Jogos de Tabuleiro',user:'Rafael L.',rating:4.9,loc:'São Paulo, SP',date:'28/06/2026',img:'https://picsum.photos/seed/livros/400/300',desc:'Variados: ficção, autoajuda, negócios. Todos em ótimo estado.'},
+  {id:5,title:'Cafeteira Expresso 15Bar',cat:'Eletrônicos',want:'Poltrona ou Violão',user:'Ana M.',rating:4.5,loc:'São Bernardo, SP',date:'28/06/2026',img:'https://picsum.photos/seed/cafeteira/400/300',desc:'Cafeteira expresso semi-nova, 15 bares de pressão.'},
+  {id:6,title:'Cadeira Gamer Reclinável',cat:'Móveis',want:'Monitor ou Teclado',user:'Pedro A.',rating:4.6,loc:'Osasco, SP',date:'27/06/2026',img:'https://picsum.photos/seed/cadeira/400/300',desc:'Cadeira gamer reclinável, apoio de braço ajustável.'},
+  {id:7,title:'PlayStation 5 Digital',cat:'Eletrônicos',want:'Notebook ou iPhone',user:'Lucas F.',rating:4.8,loc:'São Paulo, SP',date:'26/06/2026',img:'https://picsum.photos/seed/ps5/400/300',desc:'PS5 Edição Digital, 1 ano de uso. 2 controles.'},
+  {id:8,title:'Violão Yamaha F310',cat:'Esportes',want:'Cafeteira ou Fone',user:'Juliana R.',rating:4.2,loc:'Guarulhos, SP',date:'25/06/2026',img:'https://picsum.photos/seed/violao/400/300',desc:'Violão acústico Yamaha F310, cordas de aço.'},
+  {id:9,title:'Kindle 10ª Geração',cat:'Eletrônicos',want:'Livros ou Jogos',user:'Carla D.',rating:4.7,loc:'São Paulo, SP',date:'24/06/2026',img:'https://picsum.photos/seed/kindle/400/300',desc:'Kindle 10ª geração com luz embutida.'},
+  {id:10,title:'Tênis Nike Air Max 42',cat:'Moda',want:'Camisa ou Boné',user:'Thiago N.',rating:4.3,loc:'Santo André, SP',date:'23/06/2026',img:'https://picsum.photos/seed/tenis/400/300',desc:'Tênis Nike Air Max tamanho 42, cor preto/branco.'},
+  {id:11,title:'Mesa de Centro Vidro',cat:'Móveis',want:'Poltrona ou Abajur',user:'Juliana R.',rating:4.2,loc:'Guarulhos, SP',date:'22/06/2026',img:'https://picsum.photos/seed/mesa/400/300',desc:'Mesa de centro em vidro temperado com estrutura metálica.'},
+  {id:12,title:'Monitor 24" Full HD IPS',cat:'Eletrônicos',want:'Teclado Mecânico',user:'Marcos P.',rating:4.4,loc:'São Paulo, SP',date:'21/06/2026',img:'https://picsum.photos/seed/monitor/400/300',desc:'Monitor LG 24" Full HD, 75Hz, IPS. Perfeito home office.'},
+  {id:13,title:'Jaqueta de Couro M',cat:'Moda',want:'Tênis ou Mochila',user:'Bianca L.',rating:4.6,loc:'São Paulo, SP',date:'20/06/2026',img:'https://picsum.photos/seed/jaqueta/400/300',desc:'Jaqueta de couro legítimo, tamanho M.'},
+  {id:14,title:'Bicicleta MTB Aro 29',cat:'Esportes',want:'Violão ou Caixa de Som',user:'Eduardo G.',rating:4.5,loc:'São Paulo, SP',date:'19/06/2026',img:'https://picsum.photos/seed/bike/400/300',desc:'Bicicleta MTB aro 29, 21 marchas, suspensão dianteira.'},
+  {id:15,title:'Box Harry Potter 7 Livros',cat:'Livros',want:'Quadrinho ou Mangá',user:'Fernanda K.',rating:4.8,loc:'São Caetano, SP',date:'18/06/2026',img:'https://picsum.photos/seed/harry/400/300',desc:'Box completa 7 livros. Capa dura. Edição comemorativa.'}
+];
+let currentFilter='todos',currentUser=null,bannerIdx=0;
+
+function renderProducts(){
+  const grid=document.getElementById('productGrid');if(!grid)return;
+  const search=(document.getElementById('searchInput')?.value||'').toLowerCase();
+  let items=products;
+  if(currentFilter!=='todos')items=items.filter(p=>p.cat===currentFilter);
+  if(search)items=items.filter(p=>p.title.toLowerCase().includes(search)||p.want.toLowerCase().includes(search));
+  grid.innerHTML='';
+  items.slice(0,8).forEach(p=>{grid.innerHTML+=`
+    <div class="card" onclick="openProduct(${p.id})">
+      <div class="card-img"><img src="${p.img}" alt="${p.title}" loading="lazy" onerror="this.parentNode.innerHTML='<i class=\\'fa-solid fa-box\\' style=\\'font-size:2rem;color:var(--gray-300);display:flex;align-items:center;justify-content:center;height:150px\\'></i>'"></div>
+      <div class="card-body"><span class="card-tag">${p.cat}</span><h4>${p.title}</h4><div class="card-meta"><i class="fa-solid fa-arrow-right-arrow-left"></i> ${p.want}</div></div>
+      <div class="card-footer"><span class="card-user"><span class="avatar">${p.user[0]}</span>${p.user}</span><span class="card-rating"><i class="fa-solid fa-star"></i>${p.rating}</span></div>
+    </div>`});
+}
+
+function setFilter(f,btn){
+  currentFilter=f;
+  document.querySelectorAll('.cat-btn').forEach(b=>b.classList.remove('active'));
+  if(btn)btn.classList.add('active');
+  renderProducts();
+}
+
+let currentProduct=null;
+function filterProducts(){renderProducts()}
+
+function openProduct(id){
+  const p=products.find(x=>x.id===id);if(!p)return;
+  currentProduct=p;
+  document.getElementById('modalImg').innerHTML=`<img src="${p.img}" alt="${p.title}" onerror="this.parentNode.innerHTML='<i class=\\'fa-solid fa-image\\' style=\\'font-size:4rem;color:var(--gray-300);display:flex;align-items:center;justify-content:center;height:220px\\'></i>'">`;
+  document.getElementById('modalTag').textContent='<i class="fa-solid fa-tag"></i> '+p.cat;
+  document.getElementById('modalTitle').textContent=p.title;
+  document.getElementById('modalDesc').textContent=p.desc;
+  document.getElementById('modalWant').textContent=p.want;
+  document.getElementById('modalLoc').textContent=p.loc;
+  document.getElementById('modalUser').textContent=`${p.user} ★ ${p.rating}`;
+  document.getElementById('modalDate').textContent=p.date;
+  const match=products.find(x=>x.id!==id&&x.want.toLowerCase().includes(p.title.split(' ')[0].toLowerCase()));
+  document.getElementById('modalMatch').textContent=match?`${match.user} quer trocar "${match.title}" por "${p.title}". Match perfeito!`:'Nenhum match exato no momento.';
+  document.getElementById('productModal').classList.add('open');
+}
+function closeModal(){document.getElementById('productModal').classList.remove('open')}
+function proporTroca(){
+  if(!currentProduct)return;
+  showToast('Proposta enviada!','success');
+  if(currentUser?.whatsapp){
+    const nome=currentUser.nome||'Alguém';
+    const txt=nome+' quer trocar "'+currentProduct.title+'" com voc\u00ea! Veja em trocacao.com.br';
+    setTimeout(()=>{
+      if(confirm('Enviar notifica\u00e7\u00e3o via WhatsApp para '+currentProduct.user+'?')){
+        window.open('https://wa.me/?text='+encodeURIComponent(txt),'_blank');
+        showToast('Vendedor notificado por WhatsApp!','success');
+      }
+    },800);
+  }
+}
+function shareText(){
+  if(!currentProduct)return '';
+  return 'Olha s\u00f3 esse an\u00fancio no Troca\u00e7\u00e3o: '+currentProduct.title+' ('+currentProduct.cat+') \u2014 Quer trocar por: '+currentProduct.want+'. Acesse trocacao.com.br';
+}
+function shareUrl(){
+  return 'https://trocacao.com.br/anuncio/'+(currentProduct?.id||'');
+}
+function compartilharWhats(){
+  if(!currentProduct)return;
+  window.open('https://wa.me/?text='+encodeURIComponent(shareText()),'_blank');
+}
+function compartilharFace(){
+  if(!currentProduct)return;
+  window.open('https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(shareUrl())+'&quote='+encodeURIComponent(shareText()),'_blank');
+}
+function compartilharX(){
+  if(!currentProduct)return;
+  window.open('https://twitter.com/intent/tweet?text='+encodeURIComponent(shareText())+'&url='+encodeURIComponent(shareUrl()),'_blank');
+}
+function openAuth(){document.getElementById('authModal').classList.add('open')}
+function closeAuth(){document.getElementById('authModal').classList.remove('open')}
+function switchAuth(tab,btn){document.querySelectorAll('.auth-tab').forEach(t=>t.classList.remove('active'));if(btn)btn.classList.add('active');document.querySelectorAll('.auth-form').forEach(f=>f.classList.remove('active'));document.getElementById('auth-'+tab).classList.add('active')}
+function updateHeader(){
+  const el=document.getElementById('headerActions');
+  if(currentUser){
+    el.innerHTML=`<div class="loc"><i class="fa-solid fa-location-dot"></i> <span>São Paulo, SP</span></div>
+      <div style="display:flex;align-items:center;gap:8px">
+        <a href="#" onclick="showDashboard()" style="font-size:.78rem;color:var(--lime);font-weight:600"><i class="fa-solid fa-chart-line"></i> Painel</a>
+        <span style="font-size:.78rem;color:var(--gray-500)">${currentUser.nome}</span>
+        ${currentUser.whatsapp?'<span title="WhatsApp ativo" style="color:#25d366;font-size:.9rem"><i class="fa-brands fa-whatsapp"></i></span>':''}
+        <button class="btn-entrar" onclick="currentUser=null;updateHeader();renderProducts();hideDashboard()"><i class="fa-solid fa-sign-out-alt"></i> Sair</button>
+      </div>`;
+  } else {
+    el.innerHTML=`<div class="loc" onclick="showToast('São Paulo, SP','')"><i class="fa-solid fa-location-dot"></i> <span>São Paulo, SP</span></div>
+      <button class="btn-entrar" onclick="loginRapido()"><i class="fa-solid fa-user"></i> Entrar</button>`;
+  }
+}
+function loginRapido(){
+  currentUser={nome:'Anderson',email:'anderson@email.com',whatsapp:true};
+  updateHeader();renderProducts();
+  showToast('Bem-vindo, Anderson!','success');
+}
+function doLogin(){
+  const e=document.getElementById('loginEmail').value.trim();
+  if(!e){showToast('Digite um email qualquer para testar','error');return}
+  const wa=document.getElementById('loginWhats')?.checked;
+  currentUser={nome:e.split('@')[0]||'Usuário',email:e,whatsapp:wa};
+  closeAuth();updateHeader();renderProducts();
+  showToast('Bem-vindo, '+currentUser.nome+'!','success');
+}
+function doCadastro(){
+  const n=document.getElementById('cadNome')?.value||'Usuário';
+  const e=document.getElementById('cadEmail')?.value;
+  if(!e){showToast('Preencha os campos','error');return}
+  const wa=document.getElementById('cadWhats')?.checked;
+  currentUser={nome:n,email:e,whatsapp:wa};
+  closeAuth();updateHeader();renderProducts();showToast('Conta criada com sucesso!','success');
+}
+function showToast(msg,type){const t=document.getElementById('toast');t.textContent=msg;t.className='toast'+(type?' '+type:'')+' show';setTimeout(()=>t.classList.remove('show'),3000)}
+function resetPage(){document.getElementById('page-dashboard').style.display='none';document.getElementById('page-explorar').style.display='none';document.querySelector('.banner-section').style.display='block';document.querySelector('.grid-section').style.display='block';renderProducts()}
+
+// DASHBOARD
+function showDashboard(){
+  document.getElementById('page-dashboard').classList.add('active');
+  document.getElementById('page-dashboard').style.display='block';
+  document.querySelector('.banner-section').style.display='none';
+  document.querySelector('.grid-section').style.display='none';
+  document.getElementById('page-explorar').style.display='none';
+  renderDashboard();
+}
+function hideDashboard(){
+  document.getElementById('page-dashboard').classList.remove('active');
+  document.getElementById('page-dashboard').style.display='none';
+  document.querySelector('.banner-section').style.display='block';
+  document.querySelector('.grid-section').style.display='block';
+}
+function switchDash(tab,el){
+  document.querySelectorAll('.dash-tab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.dash-content').forEach(t=>t.classList.remove('active'));
+  (el||event?.target)?.classList.add('active');
+  document.getElementById('dash-'+tab).classList.add('active');
+  if(tab==='home')renderDashboard();
+}
+function renderDashboard(){
+  const totalUsers=products.filter((v,i,a)=>a.findIndex(t=>t.user===v.user)===i).length+2;
+  document.getElementById('badgeUsers').textContent=totalUsers;
+  document.getElementById('badgeAds').textContent=products.length;
+  document.getElementById('badgeTrocas').textContent=Math.floor(products.length*0.4);
+  document.getElementById('badgeUrgent').textContent=2;
+  document.getElementById('badgeQueue').textContent=3;
+  document.getElementById('badgeTickets').textContent=4;
+
+  // Moderation table
+  const modBody=document.getElementById('modTable');
+  const pending=products.slice(0,3);
+  document.getElementById('modCount').textContent=pending.length;
+  modBody.innerHTML=pending.map(p=>`<tr><td><strong>${p.title}</strong></td><td>${p.cat}</td><td>${p.user}</td><td>${p.date}</td><td style="display:flex;gap:4px">
+    <button class="btn-entrar" style="padding:3px 10px;font-size:.7rem" onclick="showToast('Aprovado!','success')"><i class="fa-solid fa-check"></i></button>
+    <button class="btn-chat" style="padding:3px 10px;font-size:.7rem" onclick="showToast('Recusado','error')"><i class="fa-solid fa-x"></i></button>
+  </td></tr>`).join('');
+
+  // Users table
+  const userMap={};
+  products.forEach(p=>{if(!userMap[p.user])userMap[p.user]={nome:p.user,ads:0,exchs:0};userMap[p.user].ads++});
+  document.getElementById('userTable').innerHTML=Object.entries(userMap).map(([k,v])=>`<tr><td><strong>${v.nome}</strong> <span style="color:var(--gray-400);font-size:.7rem">(${v.nome.toLowerCase().replace(/[^a-z]/g,'')}@email.com)</span></td><td>${v.ads}</td><td>${Math.floor(Math.random()*3)}</td><td><span class="status ok">Ativo</span></td></tr>`).join('');
+}
+let simAtivo=false,simTimer=null;
+function simularAtividade(){
+  if(simAtivo){simAtivo=false;clearInterval(simTimer);showToast('Simulação desligada','');return}
+  simAtivo=true;
+  const nomes=['Ana','Carlos','Julia','Pedro','Maria','Lucas','Bianca','Rafael','Carla','Eduardo','Fernanda','Thiago','Juliana','Marcos','Patricia'];
+  const cats=['Eletrônicos','Móveis','Moda','Esportes','Livros'];
+  const itens=[
+    {t:'iPhone 14 Pro',w:'Notebook ou iPad'},{t:'Bicicleta Aro 29',w:'Violão ou Monitor'},
+    {t:'Sofa 3 Lugares',w:'Mesa de Jantar'},{t:'Fone Bose QC45',w:'Kindle ou Jogo'},
+    {t:'Cadeira Escritório',w:'Cafeteira'},{t:'Camera Canon T7',w:'Tablet ou PS4'},
+    {t:'Tênis Nike Pegasus 39',w:'Jaqueta ou Mochila'},{t:'Notebook Lenovo i5',w:'Monitor 27"'},
+    {t:'Kindle Paperwhite',w:'Fone Bluetooth'},{t:'Mochila North Face',w:'Mochila menor ou Livros'},
+    {t:'Jogo PS5 Spiderman 2',w:'Jogo Xbox'},{t:'Caixa Som JBL Boombox',w:'Guitarra ou Violão'},
+    {t:'Panela Elétrica',w:'Liquidificador'},{t:'Tapete 2x3m',w:'Quadro ou Abajur'},
+    {t:'Monitor Samsung 27"',w:'Teclado+Mousse Gamer'}
+  ];
+  const verbos=['Quer trocar','Troquei','Preciso de','Ofereço','Aceito troca por'];
+  showToast('Simulação iniciada! Gerando atividade...','success');
+  simTimer=setInterval(()=>{
+    if(!simAtivo)return;
+    const tipo=Math.random();
+    if(tipo<.5){
+      // Novo anúncio
+      const item=itens[Math.floor(Math.random()*itens.length)];
+      const nome=nomes[Math.floor(Math.random()*nomes.length)];
+      const cat=cats[Math.floor(Math.random()*cats.length)];
+      const p={id:products.length+1,title:item.t,cat:cat,want:item.w,user:nome+' '+(Math.random()>.5?'S.':'L.'),
+        rating:(3.5+Math.random()*1.5).toFixed(1)-0,loc:'São Paulo, SP',
+        date:new Date().toLocaleDateString('pt-BR'),
+        img:'https://picsum.photos/seed/'+Date.now()+'/400/300',
+        desc:verbos[Math.floor(Math.random()*verbos.length)]+' '+item.w.toLowerCase()+'. Item em ótimo estado.'};
+      products.unshift(p);
+      const n=document.getElementById('badgeQueue');
+      if(n)n.textContent=(parseInt(n.textContent)||0)+1;
+      document.getElementById('modCount')&&(document.getElementById('modCount').textContent=(parseInt(document.getElementById('modCount').textContent)||0)+1);
+      renderProducts();
+    } else if(tipo<.7){
+      // Denúncia
+      const n=document.getElementById('badgeUrgent');
+      if(n)n.textContent=(parseInt(n.textContent)||0)+1;
+    } else {
+      // Proposta / Troca
+      const n=document.getElementById('badgeTrocas');
+      const ad=document.getElementById('badgeAds');
+      if(n)n.textContent=(parseInt(n.textContent)||0)+1;
+      if(ad)ad.textContent=products.length;
+    }
+  },3000);
+}
+
+function aprovarTodos(){showToast((document.getElementById('modCount').textContent||'0')+' anúncios aprovados!','success');document.getElementById('modTable').innerHTML='';document.getElementById('modCount').textContent='0'}
+
+// BANNER ROTATIVO
+function goBanner(i){
+  bannerIdx=i;
+  document.querySelectorAll('.banner-slide').forEach((s,idx)=>s.classList.toggle('active',idx===i));
+  document.querySelectorAll('.banner-dot').forEach((d,idx)=>d.classList.toggle('active',idx===i));
+}
+setInterval(()=>goBanner((bannerIdx+1)%3),4000);
+
+document.addEventListener('click',e=>{if(e.target.classList.contains('modal-overlay'))e.target.classList.remove('open')});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeModal();closeAuth()}});
+renderProducts();
+</script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head><meta charset="UTF-8"><title>Panfleto — Trocação</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#e5e7eb;display:flex;justify-content:center;align-items:center;min-height:100vh;font-family:Inter,sans-serif;padding:24px}
+.flyer{width:420px;min-height:594px;background:#fff;border-radius:4px;box-shadow:0 4px 20px rgba(0,0,0,.12);overflow:hidden;position:relative}
+.top{background:linear-gradient(135deg,#1e293b,#020617);padding:40px 32px 32px;text-align:center;color:#fff}
+.top svg{width:60px;height:60px;margin-bottom:12px}
+.top h1{font-size:1.8rem;font-weight:900;letter-spacing:-1px}
+.top p{font-size:.88rem;opacity:.7;margin-top:6px;max-width:300px;margin-left:auto;margin-right:auto}
+.benefits{padding:28px 32px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.benefit{text-align:center;padding:16px;background:#f9fafb;border-radius:12px}
+.benefit .num{font-size:1.5rem;margin-bottom:4px}
+.benefit h3{font-size:.82rem;font-weight:700;color:#1e293b}
+.benefit p{font-size:.72rem;color:#6b7280;margin-top:3px}
+.cta{background:linear-gradient(135deg,#65a30d,#4d7c0f);margin:0 32px;border-radius:12px;padding:24px;text-align:center}
+.cta h2{color:#fff;font-size:1.1rem;font-weight:700}
+.cta p{color:rgba(255,255,255,.8);font-size:.82rem;margin-top:4px}
+.cta .btn{display:inline-block;margin-top:12px;padding:10px 28px;background:#fff;color:#4d7c0f;border-radius:50px;font-weight:700;font-size:.85rem;text-decoration:none}
+.footer{text-align:center;padding:20px;font-size:.72rem;color:#9ca3af;border-top:1px solid #e5e7eb;margin-top:24px}
+.footer strong{color:#6b7280}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:0 32px;margin-bottom:24px}
+.step{text-align:center}
+.step .circle{width:40px;height:40px;border-radius:50%;background:#65a30d;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.9rem;margin:0 auto 6px}
+.step .lbl{font-size:.68rem;color:#6b7280;font-weight:600}
+@media print{body{background:#fff;padding:0}.flyer{box-shadow:none}}
+</style>
+</head>
+<body>
+<div class="flyer">
+  <div class="top">
+    <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="56" fill="none" stroke="#65a30d" stroke-width="7"/><path d="M40 40 Q60 22 80 40" fill="none" stroke="#65a30d" stroke-width="6" stroke-linecap="round"/><path d="M80 80 Q60 98 40 80" fill="none" stroke="#65a30d" stroke-width="6" stroke-linecap="round"/><polygon points="80,34 80,46 68,40" fill="#65a30d"/><polygon points="40,86 40,74 52,80" fill="#65a30d"/><path d="M45 60 L75 60 M65 50 L75 60 L65 70" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <h1>Trocação</h1>
+    <p>Troque o que você não usa pelo que você realmente quer. 100% gratuito.</p>
+  </div>
+
+  <div class="steps">
+    <div class="step"><div class="circle">1</div><div class="lbl">Anuncie</div></div>
+    <div class="step"><div class="circle">2</div><div class="lbl">Encontre</div></div>
+    <div class="step"><div class="circle">3</div><div class="lbl">Combine</div></div>
+    <div class="step"><div class="circle">4</div><div class="lbl">Troque</div></div>
+  </div>
+
+  <div class="benefits">
+    <div class="benefit"><div class="num">💰</div><h3>100% Grátis</h3><p>Sem taxa, sem comissão</p></div>
+    <div class="benefit"><div class="num">📍</div><h3>Perto de você</h3><p>Encontre na sua região</p></div>
+    <div class="benefit"><div class="num">⭐</div><h3>Reputação</h3><p>Usuários verificados</p></div>
+    <div class="benefit"><div class="num">🛡️</div><h3>Seguro</h3><p>Denúncia 1 clique</p></div>
+  </div>
+
+  <div class="cta">
+    <h2>🔁 Comece a trocar agora!</h2>
+    <p>trocacao.vercel.app • contato@trocacao.com.br</p>
+    <a class="btn" href="#">Quero Trocar</a>
+  </div>
+
+  <div class="footer">
+    <strong>Trocação</strong> — Troque. Economize. Sustente. • Feito no Brasil 💚
+  </div>
+</div>
+</body>
+</html>
