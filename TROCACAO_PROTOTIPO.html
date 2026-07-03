@@ -679,54 +679,86 @@ function renderDashboard(){
   products.forEach(p=>{if(!userMap[p.user])userMap[p.user]={nome:p.user,ads:0,exchs:0};userMap[p.user].ads++});
   document.getElementById('userTable').innerHTML=Object.entries(userMap).map(([k,v])=>`<tr><td><strong>${v.nome}</strong> <span style="color:var(--gray-400);font-size:.7rem">(${v.nome.toLowerCase().replace(/[^a-z]/g,'')}@email.com)</span></td><td>${v.ads}</td><td>${Math.floor(Math.random()*3)}</td><td><span class="status ok">Ativo</span></td></tr>`).join('');
 }
-let simAtivo=false,simTimer=null;
+let simAtivo=false,simTimer=null,botsCriados=0;
 function simularAtividade(){
-  if(simAtivo){simAtivo=false;clearInterval(simTimer);showToast('Simulação desligada','');return}
-  simAtivo=true;
-  const nomes=['Ana','Carlos','Julia','Pedro','Maria','Lucas','Bianca','Rafael','Carla','Eduardo','Fernanda','Thiago','Juliana','Marcos','Patricia'];
+  if(simAtivo){
+    simAtivo=false;clearInterval(simTimer);
+    document.querySelector('[onclick*="simularAtividade"]').style.background='var(--lime)';
+    showToast('🧑‍🤝‍🧑 Simulação desligada — '+botsCriados+' usuários criados','');
+    return
+  }
+  simAtivo=true;botsCriados=0;
+  document.querySelector('[onclick*="simularAtividade"]').style.background='#dc2626';
+  
+  const nomes=['Ana','Carlos','Julia','Pedro','Maria','Lucas','Bianca','Rafael','Carla','Eduardo',
+    'Fernanda','Thiago','Juliana','Marcos','Patricia','Gustavo','Amanda','Diego','Larissa','Felipe',
+    'Vanessa','Bruno','Tamires','Leonardo','Priscila','Ricardo','Débora','Vinicius','Talita','Alexandre'];
+  const sobrenomes=['Silva','Santos','Oliveira','Souza','Lima','Costa','Pereira','Almeida','Nascimento','Barbosa'];
   const cats=['Eletrônicos','Móveis','Moda','Esportes','Livros'];
   const itens=[
     {t:'iPhone 14 Pro',w:'Notebook ou iPad'},{t:'Bicicleta Aro 29',w:'Violão ou Monitor'},
     {t:'Sofa 3 Lugares',w:'Mesa de Jantar'},{t:'Fone Bose QC45',w:'Kindle ou Jogo'},
     {t:'Cadeira Escritório',w:'Cafeteira'},{t:'Camera Canon T7',w:'Tablet ou PS4'},
-    {t:'Tênis Nike Pegasus 39',w:'Jaqueta ou Mochila'},{t:'Notebook Lenovo i5',w:'Monitor 27"'},
-    {t:'Kindle Paperwhite',w:'Fone Bluetooth'},{t:'Mochila North Face',w:'Mochila menor ou Livros'},
-    {t:'Jogo PS5 Spiderman 2',w:'Jogo Xbox'},{t:'Caixa Som JBL Boombox',w:'Guitarra ou Violão'},
-    {t:'Panela Elétrica',w:'Liquidificador'},{t:'Tapete 2x3m',w:'Quadro ou Abajur'},
-    {t:'Monitor Samsung 27"',w:'Teclado+Mousse Gamer'}
+    {t:'Tênis Nike Pegasus',w:'Jaqueta ou Mochila'},{t:'Notebook Lenovo i5',w:'Monitor 27"'},
+    {t:'Kindle Paperwhite',w:'Fone Bluetooth'},{t:'Mochila North Face',w:'Livros'},
+    {t:'Jogo PS5 Spiderman 2',w:'Jogo Xbox'},{t:'Caixa Som JBL',w:'Guitarra'},
+    {t:'Panela Elétrica',w:'Liquidificador'},{t:'Tapete 2x3m',w:'Quadro'},
+    {t:'Monitor 27" 4K',w:'Teclado+Mousse'},{t:'Violão Yamaha',w:'Cafeteira'},
+    {t:'Furadeira Bosch',w:'Jogo de Chaves'},{t:'Patins Adulto',w:'Bicicleta Infantil'},
+    {t:'Microondas 30L',w:'Sanduicheira'},{t:'Airfryer 5L',w:'Panela de Pressão'}
   ];
-  const verbos=['Quer trocar','Troquei','Preciso de','Ofereço','Aceito troca por'];
-  showToast('Simulação iniciada! Gerando atividade...','success');
+  
+  showToast('🤖 Simulação ligada! Gerando usuários...','success');
+  
   simTimer=setInterval(()=>{
     if(!simAtivo)return;
-    const tipo=Math.random();
-    if(tipo<.5){
-      // Novo anúncio
-      const item=itens[Math.floor(Math.random()*itens.length)];
-      const nome=nomes[Math.floor(Math.random()*nomes.length)];
-      const cat=cats[Math.floor(Math.random()*cats.length)];
-      const p={id:products.length+1,title:item.t,cat:cat,want:item.w,user:nome+' '+(Math.random()>.5?'S.':'L.'),
-        rating:(3.5+Math.random()*1.5).toFixed(1)-0,loc:'São Paulo, SP',
-        date:new Date().toLocaleDateString('pt-BR'),
-        img:'https://picsum.photos/seed/'+Date.now()+'/400/300',
-        desc:verbos[Math.floor(Math.random()*verbos.length)]+' '+item.w.toLowerCase()+'. Item em ótimo estado.'};
-      products.unshift(p);
-      const n=document.getElementById('badgeQueue');
-      if(n)n.textContent=(parseInt(n.textContent)||0)+1;
-      document.getElementById('modCount')&&(document.getElementById('modCount').textContent=(parseInt(document.getElementById('modCount').textContent)||0)+1);
-      renderProducts();
-    } else if(tipo<.7){
-      // Denúncia
-      const n=document.getElementById('badgeUrgent');
-      if(n)n.textContent=(parseInt(n.textContent)||0)+1;
-    } else {
-      // Proposta / Troca
-      const n=document.getElementById('badgeTrocas');
-      const ad=document.getElementById('badgeAds');
-      if(n)n.textContent=(parseInt(n.textContent)||0)+1;
-      if(ad)ad.textContent=products.length;
+    
+    // Gera usuário completo com nome+sobrenome
+    const n1=nomes[Math.floor(Math.random()*nomes.length)];
+    const n2=sobrenomes[Math.floor(Math.random()*sobrenomes.length)];
+    const nomeCompleto=n1+' '+n2;
+    
+    const item=itens[Math.floor(Math.random()*itens.length)];
+    const cat=cats[Math.floor(Math.random()*cats.length)];
+    
+    // Cria o anúncio como se fosse um usuário real
+    const p={id:products.length+1,title:item.t,cat:cat,want:item.w,
+      user:nomeCompleto,
+      rating:(3+Math.random()*2).toFixed(1)-0,
+      loc:['São Paulo, SP','Campinas, SP','São Bernardo, SP','Guarulhos, SP','Santo André, SP'][Math.floor(Math.random()*5)],
+      date:new Date().toLocaleDateString('pt-BR'),
+      img:'https://picsum.photos/seed/'+Date.now()+'/400/300',
+      desc:'Quero trocar por '+item.w.toLowerCase()+'. Item em ótimo estado, pouco uso.'};
+    products.unshift(p);
+    botsCriados++;
+    
+    // Atualiza badges
+    const q=document.getElementById('badgeQueue');
+    const a=document.getElementById('badgeAds');
+    const u=document.getElementById('badgeUsers');
+    if(q)q.textContent=Math.floor(botsCriados*0.3);
+    if(a)a.textContent=products.length;
+    if(u)u.textContent=(products.filter((v,i,arr)=>arr.findIndex(t=>t.user===v.user)===i).length);
+    document.getElementById('modCount')&&(document.getElementById('modCount').textContent=q?.textContent||'0');
+    
+    // A cada ~3 ciclos, gera denúncia
+    if(botsCriados%3===0){
+      const urg=document.getElementById('badgeUrgent');
+      if(urg)urg.textContent=Math.floor(botsCriados/3);
     }
-  },3000);
+    
+    // A cada ~5 ciclos, gera troca
+    if(botsCriados%5===0){
+      const t=document.getElementById('badgeTrocas');
+      if(t)t.textContent=Math.floor(botsCriados/5);
+    }
+    
+    renderProducts();
+    
+    // Auto-refresh das tabelas do dashboard a cada 15s
+    if(botsCriados%5===0)renderDashboard();
+    
+  },2500);
 }
 
 function aprovarTodos(){showToast((document.getElementById('modCount').textContent||'0')+' anúncios aprovados!','success');document.getElementById('modTable').innerHTML='';document.getElementById('modCount').textContent='0'}
